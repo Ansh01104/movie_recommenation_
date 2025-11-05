@@ -9,7 +9,7 @@ def fetch_poster(movie_id): #it will acess the movie_id
     url = f"https://api.themoviedb.org/3/movie/{movie_id}?api_key=88b5c3547441106dc87202b2787102e9&language=en-US"
     #url will look into details of particular movie 
 
-    # ✅ Retry-safe approach to prevent connection errors
+    #  Retry-safe approach to prevent connection errors
     for attempt in range(3):  # Try 3 times if API fails
         try:
             response = requests.get(url, timeout=5)  # Timeout avoids hanging requests ensures that if the server doesn’t respond within 5 seconds, the request automatically stops (so your app won’t hang forever).
@@ -54,10 +54,10 @@ selected_movie_name = st.selectbox('How would you liked it ', movies['title'].va
 if st.button('Recommed'):
     names, posters = recommend(selected_movie_name)  # give 5 movies
 
-    # ✅ Create 5 columns in a single row
+    #  Create 5 columns in a single row
     cols = st.columns(5)
 
-    # ✅ Loop through each column to display movie name and poster
+    #  Loop through each column to display movie name and poster
     for i, col in enumerate(cols):
         with col:
             st.text(names[i])
